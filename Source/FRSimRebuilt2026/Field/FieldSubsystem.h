@@ -42,6 +42,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "FRSim|Field")
 	bool FindAprilTag(int32 Id, FFieldElementInfo& OutElement) const;
 
+	/** The element an actor belongs to (the actor itself or its nearest tagged attach-parent). Returns false if none. */
+	UFUNCTION(BlueprintCallable, Category = "FRSim|Field")
+	bool FindElementForActor(const AActor* Actor, FFieldElementInfo& OutElement) const;
+
 	UFUNCTION(BlueprintPure, Category = "FRSim|Field")
 	const TArray<FFieldElementInfo>& GetAllElements() const { return Elements; }
 

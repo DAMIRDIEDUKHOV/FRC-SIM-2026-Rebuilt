@@ -2,7 +2,7 @@
 
 Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After each step the team lead tests it in Unreal and approves it, and only then is the step pushed to GitHub and the next one started.
 
-## Current status: V1 (field), step 4 of 6: materials + lighting (awaiting approval)
+## Current status: V1 (field), step 5 of 6: cameras (awaiting approval)
 
 ### Phase 0: foundation ✅
 | Item | Status | Commit |
@@ -21,8 +21,8 @@ Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After
 | 1. Organize hierarchy | ✅ 218e2e4 | Groups, alliance/side names, `AprilTag_ID01–32`, element tags. BUMP and HUB dimensions resolved. |
 | 2. C++ foundation | ✅ fc05df0 | `FFieldCoordinates`, `UFieldSubsystem` (72 elements), `Field.List`, tests `FRSim.*` 4/4 |
 | 3. Collision | ✅ 5981823 | Hulls for normal parts; exact (fallback) triangles for the HUB and chute; floor box. Probes 17/17. See FieldCollision.md |
-| 4. Materials + arena lighting | ⏳ awaiting approval | CAD color plus a surface class (aluminum/steel/HDPE/paint/velcro/alliance/tape), 18-panel RectLight rig at a fixed EV 9.2, real tag36h11 AprilTags verified 32/32. See FieldMaterials.md |
-| 5. Cameras | ⬜ | Free, top-down, iso, blue DS, red DS, focus; smooth blends; keys 1–6 |
+| 4. Materials + arena lighting | ✅ 38d7309 | CAD color plus a surface class (aluminum/steel/HDPE/paint/velcro/alliance/tape), 18-panel RectLight rig at a fixed EV 9.2, real tag36h11 AprilTags verified 32/32. See FieldMaterials.md |
+| 5. Cameras | ⏳ awaiting approval | `AFieldCameraPawn` + HUD + `AFieldViewerGameMode`: free, top-down ortho, iso, blue/red DS (cycle stations), focus (cycle, or F = crosshair); 0.6 s blends. Registry bounds fixed. Tests 9/9. See FieldCameras.md |
 | 6. Validation + V1 report + `v1.0` tag | ⬜ | `validate_field.py`, screenshots, Docs/Reports/V1.md |
 
 ### Not started: V2, V3, V4, V5

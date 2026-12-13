@@ -5,6 +5,7 @@
 #include "EngineUtils.h"
 #include "Engine/World.h"
 #include "HAL/IConsoleManager.h"
+#include "Components/PrimitiveComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogFRSimField, Log, All);
 
@@ -25,6 +26,40 @@ namespace
 		}
 		Out = static_cast<TEnum>(Raw);
 		return true;
+	}
+
+	/**
+	 * World bounds (cm) of an element: the actor plus every actor attached under it.
+	 * The CAD parts are separate StaticMeshActors attached to the element root, so
+	 * AActor::GetActorBounds alone would only see the (empty) root. Hidden-in-game
+	 * actors (e.g. the oversized FloorCollision box) are left out.
+	 */
+	FBox ElementWorldBounds(const AActor* Root)
+	{
+		TArray<AActor*> Actors;
+		Root->GetAttachedActors(Actors, /*bResetArray*/ true, /*bRecursivelyIncludeAttachedActors*/ true);
+		Actors.Add(const_cast<AActor*>(Root));
+
+		FBox Box(ForceInit);
+		for (const AActor* A : Actors)
+		{
+			if (!A || A->IsHidden())
+			{
+				continue;
+			}
+			A->ForEachComponent<UPrimitiveComponent>(false, [&Box](const UPrimitiveComponent* C)
+			{
+				if (C->IsRegistered() && C->IsVisible())
+				{
+					Box += C->Bounds.GetBox();
+				}
+			});
+		}
+		if (!Box.IsValid)
+		{
+			Box = FBox(Root->GetActorLocation(), Root->GetActorLocation());
+		}
+		return Box;
 	}
 }
 
@@ -78,11 +113,10 @@ int32 UFieldSubsystem::RebuildRegistry()
 		}
 		Info.Actor = Actor;
 
-		FVector Origin, Extent;
-		Actor->GetActorBounds(/*bOnlyCollidingComponents*/ false, Origin, Extent, /*bIncludeFromChildActors*/ true);
+		const FBox Bounds = ElementWorldBounds(Actor);
 		// The Y flip swaps min and max, so take the component-wise min and max after converting.
-		const FVector A = FFieldCoordinates::FromUnreal(Origin - Extent);
-		const FVector B = FFieldCoordinates::FromUnreal(Origin + Extent);
+		const FVector A = FFieldCoordinates::FromUnreal(Bounds.Min);
+		const FVector B = FFieldCoordinates::FromUnreal(Bounds.Max);
 		Info.MinMeters = A.ComponentMin(B);
 		Info.MaxMeters = A.ComponentMax(B);
 
@@ -122,6 +156,24 @@ bool UFieldSubsystem::FindAprilTag(int32 Id, FFieldElementInfo& OutElement) cons
 		{
 			OutElement = E;
 			return true;
+		}
+	}
+	return false;
+}
+
+bool UFieldSubsystem::FindElementForActor(const AActor* Actor, FFieldElementInfo& OutElement) const
+{
+	// Walk up the attachment chain: a CAD part -> its subassembly -> the element root.
+	// The nearest tagged ancestor wins, so a part of an AprilTag on a HUB resolves to the tag.
+	for (const AActor* A = Actor; A; A = A->GetAttachParentActor())
+	{
+		for (const FFieldElementInfo& E : Elements)
+		{
+			if (E.Actor == A)
+			{
+				OutElement = E;
+				return true;
+			}
 		}
 	}
 	return false;
