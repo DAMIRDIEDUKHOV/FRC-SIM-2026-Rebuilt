@@ -71,6 +71,30 @@ Result: 311 static meshes (Nanite on), 30 materials (all opaque), about 2,000 st
 | HUB footprint (assembly, includes ramps and net poles) | 1.531 × 1.494 | 1.194 × 1.194 | To be checked on the base only |
 | Blue structures at low x | Hub<2> (tags 18–27), Tower<2> (31/32), Outpost<2> (29/30) | — | ✓ |
 
+### Dimension follow-ups (resolved)
+- **BUMP width:** the driving surface (the two `GE-26101 Bump Plastic` ramps) spans **1.856 m**, which matches the 1.854 m reference ✓. The 2.233 m figure is the steel base frame underneath, which extends past the ramps.
+- **HUB footprint:** the outer panels span **1.194 × 1.194 m** ✓. The 1.53 m figure came from the ramps and net poles.
+- **TRENCH:** each `GE-26200 Trench` assembly holds two physical trenches, a fixed one (scoring-table side, 1.803 m including its guardrail mount) and a hinged one (far side, **1.666 m** vs 1.668 ✓). Height 1.022 ✓, depth 1.194 ✓.
+
+## Outliner organization (`Tools/Python/organize_field.py`)
+```
+FieldCAD_Root               (orientation transform: do not edit)
+└─ REBUILT_Field
+   ├─ Floor      Carpet_TableSide/FarSide, Tape_*_AllianceZoneLine, Tape_White_CenterLine, other tape
+   ├─ Perimeter  WeldedPerimeter → Guardrail_TableSide/FarSide, DriverStation_{Blue|Red}_{TableSide|Center|FarSide}, supports
+   ├─ Hubs       Hub_Blue, Hub_Red
+   ├─ Bumps      Bump_{Blue|Red}_{TableSide|FarSide}
+   ├─ Trenches   Trench_{Blue|Red}_{TableSide|FarSide}
+   ├─ Towers     Tower_Blue, Tower_Red
+   ├─ Outposts   Outpost_Blue, Outpost_Red
+   └─ Depots     Depot_Blue, Depot_Red
+AprilTag_ID01 … AprilTag_ID32 are renamed in place inside their structures. 1–16 are Red, 17–32 are Blue.
+```
+- **Alliance:** Blue when x < 8.27 m.
+- **Side:** "TableSide" when y < 4.035 m, which is the side the (removed) scoring table stands on. "FarSide" otherwise. These are field-fixed, so they mean the same thing for both alliances.
+- **Actor tags on each element:** `FieldElement.<Type>`, `Alliance.<Blue|Red|None>`, `Side.<…>`, `CAD.<original label>`, and `AprilTagID.<n>` for tags.
+- CAD part names below each element are left as exported.
+
 ## Planned exclusions (V1)
 - `BLOCK CAD: SCORING TABLE`, at the user's request.
 - `GE-26900 Fuel` ×456, which belongs to V3 FUEL physics.
