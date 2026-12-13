@@ -2,7 +2,7 @@
 
 Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After each step the team lead tests it in Unreal and approves it, and only then is the step pushed to GitHub and the next one started.
 
-## Current status: V1 (field), step 3 of 6: collision (awaiting approval)
+## Current status: V1 (field), step 4 of 6: materials + lighting (awaiting approval)
 
 ### Phase 0: foundation ✅
 | Item | Status | Commit |
@@ -20,8 +20,8 @@ Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After
 | Grey carpet | ✅ ab45e39 | `M_FieldSurface` / `MI_Carpet` |
 | 1. Organize hierarchy | ✅ 218e2e4 | Groups, alliance/side names, `AprilTag_ID01–32`, element tags. BUMP and HUB dimensions resolved. |
 | 2. C++ foundation | ✅ fc05df0 | `FFieldCoordinates`, `UFieldSubsystem` (72 elements), `Field.List`, tests `FRSim.*` 4/4 |
-| 3. Collision | ⏳ awaiting approval | Hulls for normal parts; exact (fallback) triangles for the HUB and chute; floor box. Probes 17/17. See FieldCollision.md |
-| 4. Materials + arena lighting | ⬜ | Polycarbonate, aluminum, HDPE, tape |
+| 3. Collision | ✅ 5981823 | Hulls for normal parts; exact (fallback) triangles for the HUB and chute; floor box. Probes 17/17. See FieldCollision.md |
+| 4. Materials + arena lighting | ⏳ awaiting approval | CAD color plus a surface class (aluminum/steel/HDPE/paint/velcro/alliance/tape), 18-panel RectLight rig at a fixed EV 9.2, real tag36h11 AprilTags verified 32/32. See FieldMaterials.md |
 | 5. Cameras | ⬜ | Free, top-down, iso, blue DS, red DS, focus; smooth blends; keys 1–6 |
 | 6. Validation + V1 report + `v1.0` tag | ⬜ | `validate_field.py`, screenshots, Docs/Reports/V1.md |
 
@@ -33,6 +33,8 @@ Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After
 - **2026-12-13:** The field is imported from glTF, not STEP (the UE 5.9 CAD library crashes on it). The STEP is kept as the dimension reference.
 - **2026-12-13:** The scoring table is left out of the game (user request).
 - **2026-12-13:** The 267 MB field glTF is kept local only (.gitignore). The imported assets are in git LFS.
+- **2026-12-13:** Materials keep the exact CAD color and add only roughness and metalness per class. Translucent CAD materials are kept as-is.
+- **2026-12-13:** Exposure is fixed (EV100 9.2) instead of auto, for reproducible visuals.
 - **2026-12-13:** Field elements are identified by actor tags, which `UFieldSubsystem` reads at BeginPlay. There's no separate FieldActor Blueprint.
 
 ## Environment notes
