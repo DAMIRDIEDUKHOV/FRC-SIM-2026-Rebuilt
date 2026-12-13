@@ -1,0 +1,30 @@
+# Unreal generated folders
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+Build/
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+
+# IDE / solution files (regenerate with "Generate Visual Studio project files")
+.vs/
+.vscode/
+.idea/
+*.sln
+*.slnx
+*.suo
+*.user
+*.VC.db
+*.opensdf
+*.sdf
+
+# Per-user Unreal content
+Content/Developers/
+
+# Local Claude settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.pyc
