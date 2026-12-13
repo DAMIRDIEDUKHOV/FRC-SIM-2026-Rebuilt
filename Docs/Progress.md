@@ -2,7 +2,7 @@
 
 Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After each step the team lead tests it in Unreal and approves it, and only then is the step pushed to GitHub and the next one started.
 
-## Current status: V1 (field), step 3 of 6: collision
+## Current status: V1 (field), step 3 of 6: collision (awaiting approval)
 
 ### Phase 0: foundation ✅
 | Item | Status | Commit |
@@ -20,7 +20,7 @@ Scope: [ProjectSpec.md](ProjectSpec.md). Workflow: **one step at a time.** After
 | Grey carpet | ✅ ab45e39 | `M_FieldSurface` / `MI_Carpet` |
 | 1. Organize hierarchy | ✅ 218e2e4 | Groups, alliance/side names, `AprilTag_ID01–32`, element tags. BUMP and HUB dimensions resolved. |
 | 2. C++ foundation | ✅ fc05df0 | `FFieldCoordinates`, `UFieldSubsystem` (72 elements), `Field.List`, tests `FRSim.*` 4/4 |
-| 3. Collision | ⏳ in progress | |
+| 3. Collision | ⏳ awaiting approval | Hulls for normal parts; exact (fallback) triangles for the HUB and chute; floor box. Probes 17/17. See FieldCollision.md |
 | 4. Materials + arena lighting | ⬜ | Polycarbonate, aluminum, HDPE, tape |
 | 5. Cameras | ⬜ | Free, top-down, iso, blue DS, red DS, focus; smooth blends; keys 1–6 |
 | 6. Validation + V1 report + `v1.0` tag | ⬜ | `validate_field.py`, screenshots, Docs/Reports/V1.md |
