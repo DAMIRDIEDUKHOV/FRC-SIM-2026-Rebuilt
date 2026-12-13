@@ -46,6 +46,31 @@ Onshape didn't offer a unit choice for this STEP export, but the file is unambig
 | Carpet Seaming Tape, 3in × 888in | 22555 × 76 | Review after import |
 | **BLOCK CAD: SCORING TABLE** | 6096 × 762 × 914, at Y 5486–6248 (outside the field) | **Excluded at the user's request.** It's a single placeholder solid. It gets removed after import in Unreal; the source STEP is not edited. |
 
+## Import result (2026-12-13)
+
+**Import route: glTF, not STEP.** The Datasmith STEP import crashed UE 5.9 twice with an access violation inside the CAD library: first in `CADLibrary` with sewing on, then in `CADInterfaces` with sewing off. The field was re-exported from Onshape as glTF (`REBUILT_Field.gltf`, 267 MB, meters, Fine resolution) and imported with Interchange (`Tools/Python/import_field_gltf.py`). The STEP file stays as the dimensional reference.
+
+The importer raised one non-fatal ensure, `MeshSceneNode` in `InterchangeMeshHelper.cpp:820`. The import still succeeded.
+
+Result: 311 static meshes (Nanite on), 30 materials (all opaque), about 2,000 static mesh actors under `FieldCAD_Root`.
+
+**Orientation fix:** Onshape's glTF is Z-up, but Interchange assumed glTF's usual Y-up, so the field arrived on its side. `FieldCAD_Root` gets rotation (roll −90, yaw 180) and location (827, −403.5, 0) cm. That maps CAD `(Xc, Yc, Zc)` to WPILib `(−Xc + 8.27, −Yc + 4.035, Zc)`. It's a proper rotation, not a mirror. In the CAD, blue sits at +X, which is why the X flip is needed.
+
+**Removed in Unreal (the source files are untouched):** 456 FUEL occurrences, the scoring table, and their mesh assets `mesh0_mesh` (FUEL) and `mesh26_mesh` (scoring table).
+
+### Measured dimensions (WPILib meters, from actor bounds)
+| Check | Measured | Reference | Result |
+|---|---|---|---|
+| Field length (inner faces of the alliance walls, from the DEPOT faces) | 0.000 → 16.541 | 16.54 | ✓ |
+| Blue alliance line / center line / red alliance line, x | 4.00 / 8.27 / 12.54 | symmetric about 8.27 | ✓ |
+| BUMP height × depth | 0.165 × 1.128 | 0.165 × 1.128 | ✓ |
+| BUMP width (assembly) | 2.233 | 1.854 | ✗ Differs. To be checked per sub-part (the assembly may include side ramps or bases). |
+| TRENCH height × depth | 1.022 × 1.194 | 1.022 × 1.194 | ✓ |
+| TRENCH count | 2 assemblies, each spanning the full width (fixed + hinged sides) | 4 | ✓ 4 physical trenches |
+| TOWER height | 1.991 | 1.988 | ✓ (+3 mm) |
+| HUB footprint (assembly, includes ramps and net poles) | 1.531 × 1.494 | 1.194 × 1.194 | To be checked on the base only |
+| Blue structures at low x | Hub<2> (tags 18–27), Tower<2> (31/32), Outpost<2> (29/30) | — | ✓ |
+
 ## Planned exclusions (V1)
 - `BLOCK CAD: SCORING TABLE`, at the user's request.
 - `GE-26900 Fuel` ×456, which belongs to V3 FUEL physics.

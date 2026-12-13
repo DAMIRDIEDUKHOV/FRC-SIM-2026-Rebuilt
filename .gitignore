@@ -28,3 +28,6 @@ Content/Developers/
 # Python
 __pycache__/
 *.pyc
+
+# Large CAD export kept local for now (267 MB). See CAD/Source/Field/README.md
+CAD/Source/Field/REBUILT_Field.gltf

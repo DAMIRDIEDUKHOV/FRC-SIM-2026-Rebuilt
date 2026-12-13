@@ -1,9 +1,10 @@
 # Field CAD source (read-only)
 
-Put the original STEP export of the 2026 REBUILT field here. Don't edit files in this folder. Cleanup happens in Unreal, never on the source CAD.
+The original Onshape exports of the 2026 REBUILT field. Don't edit files in this folder. Cleanup happens in Unreal, never on the source CAD.
 
 Source: Onshape document 8a691e28680da30504859fce, the official 2026 REBUILT field.
 
-Export settings: STEP AP242, millimeters, Z axis up (the "Export as Y axis up" option left unchecked), assembly structure kept.
-
-Expected file: `REBUILT_Field.step`. If the full assembly was too heavy, the subassemblies go next to it, for example `Hub.step` and `Tower.step`.
+| File | Use |
+|---|---|
+| `REBUILT_Field.step` | Exact B-rep reference (mm, AP242). Used for dimension checks. It **can't** be imported: the UE 5.9 Datasmith CAD importer crashes on it. |
+| `REBUILT_Field.gltf` | **This is what gets imported** into Unreal (Interchange, `Tools/Python/import_field_gltf.py`). Onshape glTF export, Fine resolution, meters, Z-up. Kept out of git for now because of its size (267 MB). |
